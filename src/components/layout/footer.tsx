@@ -10,10 +10,10 @@ export function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <Logo />
           <div className="flex gap-4">
-            <a href="#" aria-label="GitHub" className="text-muted-foreground hover:text-primary transition-colors">
+            <a href="https://github.com/m-ramzan-dev" aria-label="GitHub" className="text-muted-foreground hover:text-primary transition-colors" target="_blank" rel="noopener noreferrer">
               <Github size={20} />
             </a>
-            <a href="#" aria-label="LinkedIn" className="text-muted-foreground hover:text-primary transition-colors">
+            <a href="https://pk.linkedin.com/in/m-ramzan-dev" aria-label="LinkedIn" className="text-muted-foreground hover:text-primary transition-colors" target="_blank" rel="noopener noreferrer">
               <Linkedin size={20} />
             </a>
             <a href="#" aria-label="Twitter" className="text-muted-foreground hover:text-primary transition-colors">
