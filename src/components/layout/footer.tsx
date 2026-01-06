@@ -22,7 +22,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-6 text-center text-sm text-muted-foreground border-t border-border pt-6">
-          <p>&copy; {year} Moazam. All Rights Reserved.</p>
+          <p>&copy; {year} Muhammad Ramzan. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

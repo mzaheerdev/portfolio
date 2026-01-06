@@ -7,7 +7,7 @@ export function Logo({ className }: { className?: string }) {
         className
       )}
     >
-      Moazam
+      Muhammad Ramzan
     </a>
   );
 }
