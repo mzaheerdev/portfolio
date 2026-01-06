@@ -1,8 +1,30 @@
+"use client";
+
 import { Github, Linkedin, Twitter, Mail, Phone } from 'lucide-react';
 import { Logo } from '@/components/logo';
+import { useToast } from "@/hooks/use-toast";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { toast } = useToast();
+
+  const handleCopy = (text: string, type: 'Email' | 'Phone') => {
+    navigator.clipboard.writeText(text)
+      .then(() => {
+        toast({
+          title: `${type} Copied`,
+          description: `${text} has been copied to your clipboard.`,
+        });
+      })
+      .catch(err => {
+        console.error('Failed to copy text: ', err);
+        toast({
+          title: "Failed to Copy",
+          description: `Could not copy ${type.toLowerCase()} to clipboard.`,
+          variant: "destructive",
+        });
+      });
+  };
 
   return (
     <footer className="bg-card text-card-foreground">
@@ -11,14 +33,14 @@ export function Footer() {
           <div className="text-center md:text-left">
             <Logo />
             <div className="mt-2 flex flex-col sm:flex-row sm:gap-4 text-sm text-muted-foreground justify-center md:justify-start">
-              <a href="mailto:mhdramzan.dev@gmail.com" className="flex items-center gap-2 hover:text-primary transition-colors justify-center">
+              <button onClick={() => handleCopy('mhdramzan.dev@gmail.com', 'Email')} className="flex items-center gap-2 hover:text-primary transition-colors justify-center">
                 <Mail size={16} />
                 <span>mhdramzan.dev@gmail.com</span>
-              </a>
-              <a href="tel:+923030266746" className="flex items-center gap-2 hover:text-primary transition-colors justify-center mt-1 sm:mt-0">
+              </button>
+              <button onClick={() => handleCopy('+923030266746', 'Phone')} className="flex items-center gap-2 hover:text-primary transition-colors justify-center mt-1 sm:mt-0">
                 <Phone size={16} />
                 <span>+92 3030266746</span>
-              </a>
+              </button>
             </div>
           </div>
           <div className="flex gap-4">
