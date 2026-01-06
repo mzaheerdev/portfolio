@@ -15,12 +15,10 @@ export function HeroSection() {
         <div className="min-h-screen flex items-center justify-center text-center">
           <div className="max-w-3xl space-y-8">
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold font-headline tracking-tight">
-              Full Stack Mobile App Developer
+              Senior Flutter Developer
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
-              Crafting seamless and engaging mobile experiences from concept to
-              launch. I build beautiful, functional, and high-performance apps
-              for iOS and Android.
+              I am an experienced developer with 3 years of extensive expertise in mobile app development, particularly in hybrid app development. Proficient in Dart, Flutter SDK, and related libraries.
             </p>
             <div className="flex justify-center">
               <a href="#contact" onClick={handleScrollToContact}>

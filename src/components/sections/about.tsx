@@ -1,11 +1,28 @@
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
 
 const skills = [
-  'React Native', 'Swift (iOS)', 'Kotlin (Android)', 'Flutter', 
-  'Node.js', 'TypeScript', 'Firebase', 'GraphQL', 'Docker', 'CI/CD'
+  'Flutter app development',
+  'OOP',
+  'MVVM',
+  'Provider',
+  'GetX',
+  'Bloc',
+  'Responsive UI',
+  'CI/CD',
+  'Push Notifications',
+  'Firebase',
+  'Google Maps SDK',
+  'Pusher',
+  'REST APIs',
+  'Git',
+  'Unit Testing',
+  'Widget Testing',
+  'Localization',
+  'sqflite',
+  'getstorage',
+  'Android Native (Java - Kotlin)',
 ];
 
 export function AboutSection() {
@@ -31,10 +48,10 @@ export function AboutSection() {
           </div>
           <div className="lg:col-span-2 space-y-6 text-lg text-muted-foreground">
             <p>
-              I am a passionate Full Stack Mobile Developer with over 8 years of experience creating robust, user-friendly, and high-performance applications for iOS and Android. My journey in software development began with a fascination for how a few lines of code could transform into a tangible, useful tool in someone's pocket.
+              I am an experienced developer with 3 years of extensive expertise in mobile app development, particularly in hybrid app development. I am Proficient in Dart, Flutter SDK, and related libraries and I have a strong understanding of RESTful APIs and JSON data modeling. 
             </p>
             <p>
-              Throughout my career, I've had the privilege of working on a diverse range of projects, from innovative startups to large-scale enterprise solutions. I thrive on tackling complex challenges and am dedicated to writing clean, efficient, and maintainable code. My expertise spans the entire mobile development lifecycle, from initial concept and UI/UX design to backend integration and App Store deployment.
+              I am skilled in version control, continuous integration, and Agile methodologies. Excels in problem-solving and thrives in dynamic environments. Comfortable with Android (Java - Kotlin), and API development and interested in iOS (Swift) development.
             </p>
             <div className="space-y-4">
               <h3 className="text-xl font-semibold text-foreground font-headline">My Skillset</h3>
