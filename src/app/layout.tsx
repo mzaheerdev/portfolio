@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: "Muhammad Ramzan's Portfolio",
-  description: 'A personal portfolio for Muhammad Ramzan, a Full Stack Mobile App Developer.',
+  description: 'A personal portfolio for Muhammad Ramzan, a Senior Full Stack Mobile App Developer.',
 };
 
 export default function RootLayout({
