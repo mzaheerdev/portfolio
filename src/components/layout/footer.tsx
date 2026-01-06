@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Linkedin, Twitter, Mail, Phone } from 'lucide-react';
+import { Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { useToast } from "@/hooks/use-toast";
 
@@ -49,9 +49,6 @@ export function Footer() {
             </a>
             <a href="https://pk.linkedin.com/in/m-ramzan-dev" aria-label="LinkedIn" className="text-muted-foreground hover:text-primary transition-colors" target="_blank" rel="noopener noreferrer">
               <Linkedin size={20} />
-            </a>
-            <a href="#" aria-label="Twitter" className="text-muted-foreground hover:text-primary transition-colors">
-              <Twitter size={20} />
             </a>
           </div>
         </div>
