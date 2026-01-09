@@ -78,13 +78,13 @@ export function ProjectsSection() {
             return (
               <Card key={project.id} className="bg-background overflow-hidden flex flex-col group">
                 {projectImage && (
-                  <div className="relative w-full h-48">
+                  <div className="relative w-full h-60 bg-muted">
                     <Image
                       src={projectImage.imageUrl}
                       alt={projectImage.description}
                       data-ai-hint={projectImage.imageHint}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      className="object-contain group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
                 )}
