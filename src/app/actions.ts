@@ -1,6 +1,12 @@
 "use server";
 
 import { z } from "zod";
+import { sendContactEmail } from "@/lib/mailer";
+
+type ContactFormState = {
+  message: string | null;
+  errors: Record<string, string[]>;
+};
 
 const contactSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -8,7 +14,7 @@ const contactSchema = z.object({
   message: z.string().min(10, { message: "Message must be at least 10 characters." }),
 });
 
-export async function submitContactForm(prevState: any, formData: FormData) {
+export async function submitContactForm(prevState: ContactFormState, formData: FormData): Promise<ContactFormState> {
   const validatedFields = contactSchema.safeParse({
     name: formData.get("name"),
     email: formData.get("email"),
@@ -22,11 +28,15 @@ export async function submitContactForm(prevState: any, formData: FormData) {
     };
   }
 
-  // Simulate sending the message
-  console.log("New contact form submission:", validatedFields.data);
-  
-  // In a real app, you would send an email, save to a database, etc.
-  await new Promise(resolve => setTimeout(resolve, 1000));
+  try {
+    await sendContactEmail(validatedFields.data);
+  } catch (error) {
+    console.error("Failed to send contact form email", error);
+    return {
+      errors: {},
+      message: "We couldn't send your message right now. Please try again later.",
+    };
+  }
 
   return { message: "Your message has been sent successfully!", errors: {} };
 }
