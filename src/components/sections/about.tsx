@@ -4,40 +4,26 @@ import { Badge } from "@/components/ui/badge";
 import { images } from "../../constants";
 
 const skills = [
-  // Front-End
-  "React.js",
-  "Next.js",
-  "Vue.js",
-  "Tailwind CSS",
-  "Bootstrap",
-  "JavaScript (ES6+)",
-  "HTML",
-  "CSS",
-
-  // Back-End & Database
-  "Node.js",
-  "Express.js",
-  "MongoDB",
-  "GraphQL",
-
-  // State Management & Data Handling
-  "Redux Toolkit",
-  "Redux Toolkit Query",
-  "Apollo Client",
-  "Axios",
-
-  // Real-Time & APIs
-  "WebSockets",
+  "Flutter app development",
+  "OOP",
+  "MVVM",
+  "Provider",
+  "GetX",
+  "Bloc",
+  "Responsive UI",
+  "CI/CD",
+  "Push Notifications",
+  "Firebase",
+  "Google Maps SDK",
   "Pusher",
-  "OpenAI Realtime API",
-  "Vapi Blocks Integration",
-
-  // Other
-  "Stripe Payment Integration",
-  "Agile Development",
+  "REST APIs",
   "Git",
-  "Team Collaboration",
-  "Time Management",
+  "Unit Testing",
+  "Widget Testing",
+  "Localization",
+  "sqflite",
+  "getstorage",
+  "Android Native (Java - Kotlin)",
 ];
 
 export function AboutSection() {
@@ -53,7 +39,8 @@ export function AboutSection() {
               About Me
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-base text-muted-foreground">
-              Passionate about building scalable and high-performance web apps.
+              Passionate about building scalable and high-performance mobile
+              apps.
             </p>
           </div>
 
@@ -306,28 +293,29 @@ export function AboutSection() {
                 <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
                   Experienced{" "}
                   <span className="font-semibold text-foreground">
-                    Full Stack Web Developer
+                    Senior Flutter Developer
                   </span>{" "}
-                  with 2.5 years of hands-on expertise in
+                  with 4 years of hands-on expertise in
                   <span className="font-semibold text-foreground">
                     {" "}
-                    MongoDB, Express.js, React.js, and Node.js
+                    Flutter, Dart, Firebase, and Android Native (Java - Kotlin)
                   </span>
                   , along with strong knowledge of RESTful APIs and GraphQL. I
-                  specialize in building responsive and scalable web
+                  specialize in building responsive and scalable mobile
                   applications focused on performance, maintainability, and
                   delivering excellent user experiences.
                 </p>
 
                 <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                  Currently developing a{" "}
-                  <span className="font-semibold text-foreground">
-                    Project Management System
-                  </span>{" "}
-                  using React.js and Tailwind CSS to create seamless, dynamic
-                  dashboards. I thrive in Agile environments, enjoy solving
-                  complex problems, and am committed to continuous learning to
-                  achieve project excellence and organizational success.
+                  I am an experienced developer with 3 years of extensive
+                  expertise in mobile app development, particularly in hybrid
+                  app development. I am proficient in Dart, Flutter SDK, and
+                  related libraries, and I have a strong understanding of
+                  RESTful APIs and JSON data modeling. I am skilled in version
+                  control, continuous integration, and Agile methodologies. I
+                  excel in problem-solving and thrive in dynamic environments. I
+                  am comfortable with Android (Java - Kotlin) and API
+                  development, and I am interested in iOS (Swift) development.
                 </p>
               </div>
 

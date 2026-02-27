@@ -52,7 +52,7 @@ const Header: React.FC = () => {
               <div className="ml-5">
                 <p className="text-sm text-gray-700">Hello, I am</p>
                 <h1 className="text-4xl font-extrabold leading-tight text-gray-900">
-                  Zaheer
+                  Ramzan
                 </h1>
               </div>
             </div>
@@ -61,7 +61,7 @@ const Header: React.FC = () => {
             <div className="mt-12 flex w-auto flex-col items-center rounded-[50px] border border-white bg-white px-8 py-4 shadow-[0_0_20px_rgba(0,0,0,0.1)]">
               <p className="w-full text-right text-sm font-medium uppercase text-gray-700">
                 {" "}
-                Full Stack Web Developer{" "}
+                Senior Flutter Developer{" "}
               </p>
               {/* <p className="w-full text-right text-sm font-medium uppercase text-gray-700">
                 Freelancer
@@ -101,7 +101,7 @@ const Header: React.FC = () => {
             max-[1200px]:ml-0 max-[1200px]:w-full max-[1200px]:flex-row max-[1200px]:flex-wrap
           "
         >
-          {[images.react, images.node, images.vue].map((circle, index) => {
+          {[images.flutter, images.mobile, images.git].map((circle, index) => {
             // Match your nth-child sizing behavior
             const sizeClass =
               index === 0

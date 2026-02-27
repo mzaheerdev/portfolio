@@ -4,27 +4,27 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 const experiences = [
   {
     icon: Briefcase,
-    role: "Frontend Developer",
-    company: "Prime Health Services, Lahore",
-    period: "January 2024 - Present",
+    role: "Senior Flutter Developer",
+    company: "Tech Hype Lahore",
+    period: "Jul 2024 - Present",
     description:
-      "Working on large-scale healthcare platforms including Employee Tracking System, AzzAppointment MA Assistant & Provider Panel, and Capital Psychiatry Group. Building responsive dashboards using React.js, Next.js, and Tailwind CSS. Integrating RESTful APIs for seamless frontend-backend communication while focusing on performance optimization, scalability, and maintainable architecture.",
+      "Currently contributing to multiple projects, designing and building sophisticated and highly scalable apps using Flutter. I collaborate closely with project managers to deliver on client requirements and implement best practices in UI/UX.",
   },
   {
-    icon: Building,
-    role: "Web Developer Internee",
-    company: "Hussain Tech Labz, Lahore",
-    period: "October 2023 - December 2023",
+    icon: Briefcase,
+    role: "Mobile App Developer",
+    company: "Prime Health Services Lahore",
+    period: "May 2023 - Jul 2024",
     description:
-      "Gained hands-on experience in developing responsive web applications using React.js and Next.js. Implemented user-friendly interfaces, integrated APIs, and collaborated with senior developers to deliver clean, efficient, and production-ready code following industry best practices.",
+      "Contributed to various projects, designing and building scalable apps using Flutter. I worked with project managers to meet client requirements and implemented UI/UX principles to create responsive interfaces.",
   },
   {
-    icon: Building,
-    role: "Frontend Trainee",
-    company: "SeeBiz Pvt Ltd, Lahore",
-    period: "June 2023 - September 2023",
+    icon: Briefcase,
+    role: "Flutter Developer",
+    company: "Hussain Tech Labz Lahore",
+    period: "Apr 2022 - May 2023",
     description:
-      "Successfully completed a hands-on MERN Stack training program, building full-stack applications using MongoDB, Express.js, React.js, and Node.js. Implemented RESTful APIs, authentication systems, and responsive UI components while following industry best practices and Agile development methodologies.",
+      "Collaborated with developers and designers to translate wireframes into mobile applications using Flutter for enterprise clients. Worked on projects like Foodie Moodie, Hazir Hoon, Allied College of Sciences App, and Info Motors.",
   },
 ];
 
