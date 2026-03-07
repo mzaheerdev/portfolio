@@ -311,7 +311,7 @@ export function AboutSection() {
                   with 2.5 years of hands-on expertise in
                   <span className="font-semibold text-foreground">
                     {" "}
-                    MongoDB, Express.js, React.js, and Node.js
+                    React.js, Next.js, Node.js, Express.js and MongoDB,
                   </span>
                   , along with strong knowledge of RESTful APIs and GraphQL. I
                   specialize in building responsive and scalable web
@@ -324,7 +324,7 @@ export function AboutSection() {
                   <span className="font-semibold text-foreground">
                     Project Management System
                   </span>{" "}
-                  using React.js and Tailwind CSS to create seamless, dynamic
+                  using Next.js and Tailwind CSS to create seamless, dynamic
                   dashboards. I thrive in Agile environments, enjoy solving
                   complex problems, and am committed to continuous learning to
                   achieve project excellence and organizational success.

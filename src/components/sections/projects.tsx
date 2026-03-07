@@ -2,7 +2,13 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
-import { X, ChevronLeft, ChevronRight, ImagesIcon } from "lucide-react";
+import {
+  X,
+  ChevronLeft,
+  ChevronRight,
+  ImagesIcon,
+  ExternalLink,
+} from "lucide-react";
 import {
   Card,
   CardContent,
@@ -22,6 +28,7 @@ type Project = {
   description: string;
   tags: string[];
   images: ProjectImage[];
+  liveUrl?: string;
 };
 
 const projects: Project[] = [
@@ -32,6 +39,7 @@ const projects: Project[] = [
       "A cross-platform e-commerce app built with Mern Stack, featuring a custom UI, product catalog, shopping cart, and secure checkout process. Integrated with a node-express backend for product management and order processing.",
     tags: ["React js", "Node.js", "Stripe"],
     images: [images.prime1, images.prime2, images.prime3],
+    liveUrl: "https://example.com/",
   },
   {
     id: "project-azz-medical",
@@ -40,6 +48,7 @@ const projects: Project[] = [
       "A comprehensive provider panel for healthcare professionals, built with React js and Laravel. It offers appointment management, patient records, and real-time notifications, streamlining healthcare services and improving patient care.",
     tags: ["React js", "Laravel", "API Integration", "Lead Developer"],
     images: [images.azz1, images.azz2, images.azz3, images.azz4],
+    liveUrl: "https://azzportal.com",
   },
   {
     id: "assistant-app",
@@ -48,6 +57,7 @@ const projects: Project[] = [
       "A healthcare assistant app designed to provide assistants with easy access to medical information, appointment scheduling, and health tracking features. Built with React js and Laravel, it offers a user-friendly interface and real-time data synchronization for a seamless healthcare experience.",
     tags: ["React js", "Laravel", "Lead Developer"],
     images: [images.assis1, images.assis2, images.assis3],
+    liveUrl: "https://assistant.azzappointments.com/",
   },
   {
     id: "capital-psychiatry",
@@ -63,6 +73,7 @@ const projects: Project[] = [
       images.cpeg5,
       images.cpeg6,
     ],
+    liveUrl: "https://app.capitalpsychiatrygroup.com/",
   },
   {
     id: "dictatex",
@@ -71,6 +82,7 @@ const projects: Project[] = [
       "An AI-powered transcription app that converts audio recordings into accurate text. Built with React js and Node.js, it utilizes advanced speech recognition technology to provide users with a seamless transcription experience for meetings, interviews, and more.",
     tags: ["React js", "Node.js", "AI Integration"],
     images: [images.dic1, images.dic2, images.dic3],
+    liveUrl: "https://qa.dictatex.com/",
   },
 ];
 
@@ -276,15 +288,18 @@ export function ProjectsSection() {
                       ))}
                     </div>
 
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="gap-2"
-                      onClick={() => setSelectedProject(project)}
-                    >
-                      <ImagesIcon className="h-4 w-4" />
-                      Open Gallery
-                    </Button>
+                    {project.liveUrl && (
+                      <Button asChild variant="outline" className="gap-2">
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                          Preview Live
+                        </a>
+                      </Button>
+                    )}
                   </CardFooter>
                 </Card>
               );
