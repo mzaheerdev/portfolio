@@ -1,143 +1,303 @@
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Github, Youtube, ExternalLink } from 'lucide-react';
+"use client";
 
-const projects = [
+import Image, { type StaticImageData } from "next/image";
+import { useEffect, useState } from "react";
+import { X, ChevronLeft, ChevronRight, ImagesIcon } from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { images } from "../../constants";
+
+type ProjectImage = string | StaticImageData;
+
+type Project = {
+  id: string;
+  title: string;
+  description: string;
+  tags: string[];
+  images: ProjectImage[];
+};
+
+const projects: Project[] = [
   {
-    id: 'project-food-portal',
-    title: 'Pakistan Food Portal Mobile App',
-    description: 'Developed Pakistan\'s largest food portal, offering discounts, restaurant details, bank card offers, recipes, and menus, with Google Maps integration and social features.',
-    tags: ['Flutter', 'Google Maps', 'Lead Developer'],
-    links: {
-      apple: 'https://apps.apple.com/us/app/pakistan-food-portal/id6737129770',
-      google: 'https://play.google.com/store/apps/details?id=com.pakistanfoodportal.app&pcampaignid=web_share',
-    }
+    id: "prime-store",
+    title: "Prime Store - E-commerce App",
+    description:
+      "A cross-platform e-commerce app built with Mern Stack, featuring a custom UI, product catalog, shopping cart, and secure checkout process. Integrated with a node-express backend for product management and order processing.",
+    tags: ["React js", "Node.js", "Stripe"],
+    images: [images.prime1, images.prime2, images.prime3],
   },
   {
-    id: 'project-azz-medical',
-    title: 'Azz Medical Associates Appointment Booking App',
-    description: 'Developed an appointment booking app with real-time availability, integrating with a third-party service (Talkehr) and a Laravel backend.',
-    tags: ['Flutter', 'Laravel', 'API Integration', 'Lead Developer'],
-     links: {
-      apple: 'https://apps.apple.com/pk/app/azz-medical-associtaes/id6477295158',
-      google: 'https://play.google.com/store/apps/details?id=com.azzmedical.azzmedical',
-    }
+    id: "project-azz-medical",
+    title: "Azz Provider Panel - Healthcare App",
+    description:
+      "A comprehensive provider panel for healthcare professionals, built with React js and Laravel. It offers appointment management, patient records, and real-time notifications, streamlining healthcare services and improving patient care.",
+    tags: ["React js", "Laravel", "API Integration", "Lead Developer"],
+    images: [images.azz1, images.azz2, images.azz3, images.azz4],
   },
   {
-    id: 'project-hazir-hoon',
-    title: 'Hazir Hoon service provider app',
-    description: 'A cross-platform app connecting customers with handymen for home services, featuring real-time updates and push notifications.',
-    tags: ['Flutter', 'Firebase', 'Lead Developer'],
-    links: {
-      youtube: 'https://youtu.be/hamMufgMBPo?si=_kJQwjOKCuPjbSrx',
-    }
-  },
-   {
-    id: 'project-foodie-moodie',
-    title: 'Foodie Moodie Food ordering app',
-    description: 'A multi-vendor food delivery app allowing restaurants to manage their menus and customers to place orders with features like search, order tracking, and payments.',
-    tags: ['Flutter', 'Multi-vendor', 'Lead Developer'],
-    links: {
-      youtube: 'https://youtu.be/jslyPP4Hh-g',
-    }
+    id: "assistant-app",
+    title: "Assistant App - Healthcare Services",
+    description:
+      "A healthcare assistant app designed to provide assistants with easy access to medical information, appointment scheduling, and health tracking features. Built with React js and Laravel, it offers a user-friendly interface and real-time data synchronization for a seamless healthcare experience.",
+    tags: ["React js", "Laravel", "Lead Developer"],
+    images: [images.assis1, images.assis2, images.assis3],
   },
   {
-    id: 'project-wanthu',
-    title: 'Wanthu Loan Management app',
-    description: 'A platform for lenders and borrowers to negotiate customized loan agreements, with features for loan offers, requests with collateral, built on Laravel and Firebase.',
-    tags: ['Flutter', 'Laravel', 'Firebase', 'Lead Developer'],
-    links: {
-      google: 'https://play.google.com/store/apps/details?id=com.wanthu.app&pcampaignid=web_share',
-    }
+    id: "capital-psychiatry",
+    title: "Capital Psychiatry Group - Healthcare App",
+    description:
+      "A mental health app for Capital Psychiatry Group, built with React js and Laravel. It provides patients with access to therapy resources, appointment scheduling, and secure communication with healthcare providers, enhancing mental health support and care.",
+    tags: ["React js", "Laravel", "Lead Developer"],
+    images: [
+      images.cpeg1,
+      images.cpeg2,
+      images.cpeg3,
+      images.cpeg4,
+      images.cpeg5,
+      images.cpeg6,
+    ],
   },
   {
-    id: 'project-airsedona',
-    title: 'AirSedona Mobile App',
-    description: 'An exclusive app for flight attendants to verify tickets using a barcode scanner, fetching passenger and luggage data via API.',
-    tags: ['Flutter', 'API Integration', 'Mobile App Developer'],
-    links: {}
+    id: "dictatex",
+    title: "DictaTex - AI-Powered Transcription App",
+    description:
+      "An AI-powered transcription app that converts audio recordings into accurate text. Built with React js and Node.js, it utilizes advanced speech recognition technology to provide users with a seamless transcription experience for meetings, interviews, and more.",
+    tags: ["React js", "Node.js", "AI Integration"],
+    images: [images.dic1, images.dic2, images.dic3],
   },
 ];
 
-export function ProjectsSection() {
+function ProjectGalleryModal({
+  open,
+  onClose,
+  project,
+}: {
+  open: boolean;
+  onClose: () => void;
+  project: Project | null;
+}) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!project) return;
+
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") {
+        setCurrentIndex((prev) => (prev + 1) % project.images.length);
+      }
+      if (e.key === "ArrowLeft") {
+        setCurrentIndex(
+          (prev) => (prev - 1 + project.images.length) % project.images.length,
+        );
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "auto";
+    };
+  }, [open, onClose, project]);
+
+  useEffect(() => {
+    setCurrentIndex(0);
+  }, [project]);
+
+  if (!open || !project) return null;
+
+  const hasMultipleImages = project.images.length > 1;
+
+  const goNext = () => {
+    setCurrentIndex((prev) => (prev + 1) % project.images.length);
+  };
+
+  const goPrev = () => {
+    setCurrentIndex(
+      (prev) => (prev - 1 + project.images.length) % project.images.length,
+    );
+  };
+
   return (
-    <section id="projects" className="bg-card">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-bold tracking-tight font-headline sm:text-4xl">Featured Projects</h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            A selection of my work. Each project showcases my commitment to quality, performance, and user-centric design.
-          </p>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+      onClick={onClose}
+    >
+      <div
+        className="relative flex h-[90vh] w-full max-w-6xl items-center justify-center"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          aria-label="Close gallery"
+          onClick={onClose}
+          className="absolute right-4 top-4 z-20 rounded-full bg-white/90 p-2 text-black shadow-md transition hover:scale-105"
+        >
+          <X className="h-5 w-5" />
+        </button>
+
+        {hasMultipleImages && (
+          <>
+            <button
+              type="button"
+              aria-label="Previous image"
+              onClick={goPrev}
+              className="absolute left-4 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/90 p-3 text-black shadow-md transition hover:scale-105"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </button>
+
+            <button
+              type="button"
+              aria-label="Next image"
+              onClick={goNext}
+              className="absolute right-4 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/90 p-3 text-black shadow-md transition hover:scale-105"
+            >
+              <ChevronRight className="h-6 w-6" />
+            </button>
+          </>
+        )}
+
+        <div className="relative h-full w-full">
+          <Image
+            src={project.images[currentIndex]}
+            alt={`${project.title} screenshot ${currentIndex + 1}`}
+            fill
+            sizes="100vw"
+            className="object-contain"
+            priority
+          />
         </div>
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project) => {
-            const projectImage = PlaceHolderImages.find(p => p.id === project.id);
-            return (
-              <Card key={project.id} className="bg-background overflow-hidden flex flex-col group">
-                {projectImage && (
-                  <div className="relative w-full h-60 bg-muted">
-                    <Image
-                      src={projectImage.imageUrl}
-                      alt={projectImage.description}
-                      data-ai-hint={projectImage.imageHint}
-                      fill
-                      className="object-contain group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                )}
-                <CardHeader>
-                  <CardTitle className="font-headline text-xl">{project.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground">{project.description}</p>
-                </CardContent>
-                <CardFooter className="flex-col items-start gap-4">
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <Badge key={tag} variant="secondary">{tag}</Badge>
-                    ))}
-                  </div>
-                  <div className="flex gap-2">
-                    {project.links.google && (
-                       <Button asChild variant="outline">
-                         <a href={project.links.google} target="_blank" rel="noopener noreferrer">
-                            Play Store
-                         </a>
-                       </Button>
-                    )}
-                     {project.links.apple && (
-                       <Button asChild variant="outline">
-                         <a href={project.links.apple} target="_blank" rel="noopener noreferrer">
-                            App Store
-                         </a>
-                       </Button>
-                    )}
-                     {project.links.youtube && (
-                       <Button asChild variant="outline">
-                         <a href={project.links.youtube} target="_blank" rel="noopener noreferrer">
-                            <Youtube className="mr-2 h-4 w-4" />
-                            Watch Video
-                         </a>
-                       </Button>
-                    )}
-                    {project.links.other && (
-                       <Button asChild variant="outline">
-                         <a href={project.links.other} target="_blank" rel="noopener noreferrer">
-                            <ExternalLink className="mr-2 h-4 w-4" />
-                            View Project
-                         </a>
-                       </Button>
-                    )}
-                  </div>
-                </CardFooter>
-              </Card>
-            );
-          })}
-        </div>
+
+        {hasMultipleImages && (
+          <div className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 gap-2 rounded-full bg-black/50 px-4 py-2">
+            {project.images.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                aria-label={`Go to image ${index + 1}`}
+                onClick={() => setCurrentIndex(index)}
+                className={`h-2.5 rounded-full transition-all ${
+                  currentIndex === index ? "w-6 bg-white" : "w-2.5 bg-white/50"
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </div>
-    </section>
+    </div>
+  );
+}
+
+export function ProjectsSection() {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  return (
+    <>
+      <section id="projects" className="bg-card">
+        <div className="container mx-auto px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
+              Featured Projects
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              A selection of my work. Each project showcases my commitment to
+              quality, performance, and user-centric design.
+            </p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project) => {
+              const previewImage = project.images[0];
+
+              return (
+                <Card
+                  key={project.id}
+                  className="group flex flex-col overflow-hidden bg-background"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+                    <Image
+                      src={previewImage}
+                      alt={`${project.title} preview`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover object-top transition duration-300 "
+                    />
+
+                    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/70 via-black/20 to-transparent p-4">
+                      <Badge
+                        variant="secondary"
+                        className="border-0 bg-white/90 text-black"
+                      >
+                        {project.images.length} Screens
+                      </Badge>
+
+                      <Button
+                        type="button"
+                        size="sm"
+                        className="gap-2"
+                        onClick={() => setSelectedProject(project)}
+                      >
+                        <ImagesIcon className="h-4 w-4" />
+                        View Screens
+                      </Button>
+                    </div>
+                  </div>
+
+                  <CardHeader>
+                    <CardTitle className="font-headline text-xl">
+                      {project.title}
+                    </CardTitle>
+                  </CardHeader>
+
+                  <CardContent className="flex-grow">
+                    <p className="text-muted-foreground">
+                      {project.description}
+                    </p>
+                  </CardContent>
+
+                  <CardFooter className="flex-col items-start gap-4">
+                    <div className="flex flex-wrap gap-2">
+                      {project.tags.map((tag) => (
+                        <Badge key={tag} variant="secondary">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="gap-2"
+                      onClick={() => setSelectedProject(project)}
+                    >
+                      <ImagesIcon className="h-4 w-4" />
+                      Open Gallery
+                    </Button>
+                  </CardFooter>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <ProjectGalleryModal
+        open={!!selectedProject}
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
+    </>
   );
 }

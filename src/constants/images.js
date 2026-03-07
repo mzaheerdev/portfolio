@@ -42,6 +42,32 @@ import skype from "../assets/skype.png";
 import spotify from "../assets/spotify.png";
 import bgIMG from "../assets/bgIMG.png";
 
+import prime1 from "../assets/prime-store/prime1.png";
+import prime2 from "../assets/prime-store/prime2.png";
+import prime3 from "../assets/prime-store/prime3.png";
+import prime4 from "../assets/prime-store/prime4.png";
+
+import azz1 from "../assets/provider-panel/azz1.png";
+import azz2 from "../assets/provider-panel/azz2.png";
+import azz3 from "../assets/provider-panel/azz3.png";
+import azz4 from "../assets/provider-panel/azz4.png";
+
+import dic1 from "../assets/dictatex/dic1.png";
+import dic2 from "../assets/dictatex/dic2.png";
+import dic3 from "../assets/dictatex/dic3.png";
+import dic4 from "../assets/dictatex/dic4.png";
+
+import cpeg1 from "../assets/cpeg/cpeg1.png";
+import cpeg2 from "../assets/cpeg/cpeg2.png";
+import cpeg3 from "../assets/cpeg/cpeg3.png";
+import cpeg4 from "../assets/cpeg/cpeg4.png";
+import cpeg5 from "../assets/cpeg/cpeg5.png";
+import cpeg6 from "../assets/cpeg/cpeg6.png";
+
+import assis1 from "../assets/assistant-panel/assis1.png";
+import assis2 from "../assets/assistant-panel/assis2.png";
+import assis3 from "../assets/assistant-panel/assis3.png";
+
 const images = {
   bgIMG,
   email,
@@ -78,6 +104,27 @@ const images = {
   nb,
   skype,
   spotify,
+  prime1,
+  prime2,
+  prime3,
+  prime4,
+  azz1,
+  azz2,
+  azz3,
+  azz4,
+  dic1,
+  dic2,
+  dic3,
+  dic4,
+  cpeg1,
+  cpeg2,
+  cpeg3,
+  cpeg4,
+  cpeg5,
+  cpeg6,
+  assis1,
+  assis2,
+  assis3,
 };
 
 export default images;
