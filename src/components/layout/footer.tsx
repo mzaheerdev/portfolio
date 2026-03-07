@@ -1,23 +1,24 @@
 "use client";
 
-import { Github, Linkedin, Mail, Phone } from 'lucide-react';
-import { Logo } from '@/components/logo';
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import { Logo } from "@/components/logo";
 import { useToast } from "@/hooks/use-toast";
 
 export function Footer() {
   const year = new Date().getFullYear();
   const { toast } = useToast();
 
-  const handleCopy = (text: string, type: 'Email' | 'Phone') => {
-    navigator.clipboard.writeText(text)
+  const handleCopy = (text: string, type: "Email" | "Phone") => {
+    navigator.clipboard
+      .writeText(text)
       .then(() => {
         toast({
           title: `${type} Copied`,
           description: `${text} has been copied to your clipboard.`,
         });
       })
-      .catch(err => {
-        console.error('Failed to copy text: ', err);
+      .catch((err) => {
+        console.error("Failed to copy text: ", err);
         toast({
           title: "Failed to Copy",
           description: `Could not copy ${type.toLowerCase()} to clipboard.`,
@@ -33,27 +34,45 @@ export function Footer() {
           <div className="text-center md:text-left">
             <Logo />
             <div className="mt-2 flex flex-col sm:flex-row sm:gap-4 text-sm text-muted-foreground justify-center md:justify-start">
-              <button onClick={() => handleCopy('mhdramzan.dev@gmail.com', 'Email')} className="flex items-center gap-2 hover:text-primary transition-colors justify-center">
+              <button
+                onClick={() => handleCopy("mzaheerkhan000@gmail.com", "Email")}
+                className="flex items-center gap-2 hover:text-primary transition-colors justify-center"
+              >
                 <Mail size={16} />
-                <span>mhdramzan.dev@gmail.com</span>
+                <span>mzaheerkhan000@gmail.com</span>
               </button>
-              <button onClick={() => handleCopy('+923030266746', 'Phone')} className="flex items-center gap-2 hover:text-primary transition-colors justify-center mt-1 sm:mt-0">
+              <button
+                onClick={() => handleCopy("+923090851306", "Phone")}
+                className="flex items-center gap-2 hover:text-primary transition-colors justify-center mt-1 sm:mt-0"
+              >
                 <Phone size={16} />
-                <span>+92 3030266746</span>
+                <span>+92 309 0851306</span>
               </button>
             </div>
           </div>
           <div className="flex gap-4">
-            <a href="https://github.com/m-ramzan-dev" aria-label="GitHub" className="text-muted-foreground hover:text-primary transition-colors" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://github.com/mzaheerdev"
+              aria-label="GitHub"
+              className="text-muted-foreground hover:text-primary transition-colors"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Github size={20} />
             </a>
-            <a href="https://pk.linkedin.com/in/m-ramzan-dev" aria-label="LinkedIn" className="text-muted-foreground hover:text-primary transition-colors" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://pk.linkedin.com/in/mzaheerdev"
+              aria-label="LinkedIn"
+              className="text-muted-foreground hover:text-primary transition-colors"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Linkedin size={20} />
             </a>
           </div>
         </div>
         <div className="mt-6 text-center text-sm text-muted-foreground border-t border-border pt-6">
-          <p>&copy; {year} Muhammad Ramzan. All Rights Reserved.</p>
+          <p>&copy; {year} Muhammad Zaheer. All Rights Reserved.</p>
         </div>
       </div>
     </footer>
