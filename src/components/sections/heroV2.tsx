@@ -19,7 +19,7 @@ const Header: React.FC = () => {
   return (
     <section
       id="home"
-      style={{ backgroundImage: `url(${images.bgIMG})` }}
+      style={{ backgroundImage: `url(${images.bgIMG.src})` }}
       className="relative  bg-center bg-repeat bg-cover"
     >
       <div
